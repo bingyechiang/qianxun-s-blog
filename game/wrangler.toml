@@ -1,0 +1,19 @@
+name = "qianxun-1936"
+main = "src/index.js"
+compatibility_date = "2024-12-01"
+
+# 静态资源（public/ 整个目录）
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# ── 云存档（可选）────────────────────────────────────────────
+# 默认关闭，游戏直接用 localStorage 存档，部署无需任何数据库。
+# 想要云端存档，运行： npm run enable-d1
+# 脚本会创建数据库、回填 database_id、建表，你只需重新 deploy。
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "qianxun-1936"
+# database_id = "<运行 npm run enable-d1 自动填入>"

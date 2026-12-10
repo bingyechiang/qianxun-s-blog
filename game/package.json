@@ -9,7 +9,8 @@
     "deploy": "wrangler deploy",
     "enable-d1": "node scripts/enable-d1.mjs",
     "db:init": "wrangler d1 execute qianxun-1936 --remote --file=./schema.sql",
-    "db:init:local": "wrangler d1 execute qianxun-1936 --local --file=./schema.sql"
+    "db:init:local": "wrangler d1 execute qianxun-1936 --local --file=./schema.sql",
+    "build:standalone": "node scripts/build-standalone.mjs"
   },
   "devDependencies": {
     "wrangler": "^3.99.0"

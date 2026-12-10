@@ -6,6 +6,23 @@
 
 ---
 
+## 三条上线路径
+
+**① 立刻玩（不需要任何账号）**
+直接双击 `dist/standalone.html`，单文件，地图和逻辑全在里面，离线可用。
+
+**② Vercel（最快上线，不用密钥）**
+新建项目 → 选这个仓库 → Root Directory 填 `game/public` → Framework 选 Other → Deploy。
+一分钟出域名，游戏可玩，只是没有云存档。
+
+**③ Cloudflare Workers（本项目的目标形态）**
+```bash
+cd game
+npx wrangler login
+npm run deploy
+```
+或者在 GitHub 仓库设置里加两个 Secrets（`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`），之后 push 到 main 自动部署。没配 Secrets 时工作流会自动跳过，不会报红。
+
 ## 本地跑
 
 ```bash

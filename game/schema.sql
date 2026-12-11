@@ -1,5 +1,0 @@
-CREATE TABLE IF NOT EXISTS saves (
-  slot TEXT PRIMARY KEY,
-  state TEXT NOT NULL,
-  updated_at INTEGER NOT NULL
-);

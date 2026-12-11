@@ -1,0 +1,17 @@
+{
+  "name": "qianxun-1936",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "1936 框选建国 —— 二战模拟游戏的单人原型，Cloudflare Workers 托管",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && python3 scripts/serve.py",
+    "serve": "python3 scripts/serve.py",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "wrangler": "^3.99.0"
+  }
+}

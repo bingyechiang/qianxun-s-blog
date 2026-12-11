@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1936 · 厄瑞西亚</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div id="boot" class="boot">
+  <div class="bootbox">
+    <div class="bootmark">1936</div>
+    <div class="bootsub">厄瑞西亚 · 第二次世界大战模拟</div>
+    <div class="bootload"><i></i></div>
+    <p class="boothint">正在载入世界地图…</p>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <header id="hdr">
+    <div class="brand">
+      <span class="mark">1936</span>
+      <span class="tagline" id="hdr-nation">未建国</span>
+    </div>
+    <div class="hstats" id="hstats"></div>
+    <div class="htime">
+      <div class="date" id="hdate">1936.01.01</div>
+      <div class="speed">
+        <button data-sp="0" title="暂停">❚❚</button>
+        <button data-sp="1" class="on">1</button>
+        <button data-sp="2">2</button>
+        <button data-sp="3">3</button>
+        <button data-sp="4">4</button>
+      </div>
+    </div>
+    <div class="tools">
+      <button id="btn-export" title="导出存档">存档</button>
+      <button id="btn-reset" title="重新开局">重开</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="mapWrap">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+      <div id="tip" class="tip"></div>
+      <div class="mapctl">
+        <button id="zoom-in">+</button>
+        <button id="zoom-out">−</button>
+        <button id="zoom-fit">⤢</button>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="selbox" id="selbox"></div>
+    </section>
+
+    <aside id="side">
+      <nav class="tabs" id="tabs"></nav>
+      <div class="tabbody" id="tabbody"></div>
+    </aside>
+  </main>
+
+  <footer id="logbar">
+    <div class="logscroll" id="logscroll"></div>
+  </footer>
+</div>
+
+<div id="overlay" class="overlay hidden"></div>
+<div id="toast" class="toast"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

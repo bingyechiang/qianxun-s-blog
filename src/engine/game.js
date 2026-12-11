@@ -195,7 +195,7 @@ export function advance(S, days = 1) {
     if (S.day % 7 === 0) { for (const tag in S.country) { const k = S.country[tag]; if (k.ai && !k.capitulated) aiWeekly(S, k); } }
     checkCapitulation(S);
     // 随机事件：只对玩家，约每 8–10 天一次
-    if (S.playerTag && S.day % 3 === 0 && !S.ended) {
+    if (S.playerTag && S.day % 5 === 0 && !S.ended) {
       const k = S.country[S.playerTag];
       if (k && !k.capitulated) {
         const ev = rollEvent(S, k);
@@ -208,7 +208,7 @@ export function advance(S, days = 1) {
 
 export function rollEvent(S, k) {
   if (S.day < 24) return null;
-  if (Math.random() > 0.34) return null;
+  if (Math.random() > 0.55) return null;
   const last = k.lastEv || {};
   const pool = EVENTS.filter((e) => e.cond(k, S) && !(last.id === e.id && S.day - last.day < 70));
   if (!pool.length) return null;
@@ -328,11 +328,11 @@ function tickCountry(S, k) {
 
   // 稳定度漂移
   const war = isAtWar(S, k.tag);
-  let ds = (55 - k.stab) * 0.004;
-  if (war) ds -= 0.012;
-  if (k.stab < 30) ds -= 0.01;
+  let ds = (55 - k.stab) * 0.010;
+  if (war) ds -= 0.02;
+  if (k.stab < 30) ds -= 0.02;
   k.stab = clamp(k.stab + ds, 0, 100);
-  k.ws = clamp(k.ws + (war ? -0.02 : (45 - k.ws) * 0.006), 0, 100);
+  k.ws = clamp(k.ws + (war ? -0.03 : (45 - k.ws) * 0.012), 0, 100);
 }
 
 function applyFocus(S, k, f) {

@@ -1111,7 +1111,7 @@ input[type=color]{height:24px; padding:2px; background:var(--panel2); border:1px
         }
       }
       checkCapitulation(S2);
-      if (S2.playerTag && S2.day % 3 === 0 && !S2.ended) {
+      if (S2.playerTag && S2.day % 5 === 0 && !S2.ended) {
         const k = S2.country[S2.playerTag];
         if (k && !k.capitulated) {
           const ev = rollEvent(S2, k);
@@ -1123,7 +1123,7 @@ input[type=color]{height:24px; padding:2px; background:var(--panel2); border:1px
   }
   function rollEvent(S2, k) {
     if (S2.day < 24) return null;
-    if (Math.random() > 0.34) return null;
+    if (Math.random() > 0.55) return null;
     const last = k.lastEv || {};
     const pool = EVENTS.filter((e) => e.cond(k, S2) && !(last.id === e.id && S2.day - last.day < 70));
     if (!pool.length) return null;
@@ -1222,11 +1222,11 @@ input[type=color]{height:24px; padding:2px; background:var(--panel2); border:1px
     tickJustify(S2, k);
     refit(S2, k);
     const war = isAtWar(S2, k.tag);
-    let ds = (55 - k.stab) * 4e-3;
-    if (war) ds -= 0.012;
-    if (k.stab < 30) ds -= 0.01;
+    let ds = (55 - k.stab) * 0.01;
+    if (war) ds -= 0.02;
+    if (k.stab < 30) ds -= 0.02;
     k.stab = clamp(k.stab + ds, 0, 100);
-    k.ws = clamp(k.ws + (war ? -0.02 : (45 - k.ws) * 6e-3), 0, 100);
+    k.ws = clamp(k.ws + (war ? -0.03 : (45 - k.ws) * 0.012), 0, 100);
   }
   function applyFocus(S2, k, f) {
     if (f.eff.civ) k.civ += f.eff.civ;

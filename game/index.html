@@ -2678,7 +2678,10 @@ input[type=color]{height:24px; padding:2px; background:var(--panel2); border:1px
     }
     Promise.resolve().then(() => (init_game(), game_exports)).then((m) => {
       m.orderMove(S, ids, to);
-      toast(hostile ? `\u5411 ${dest.name} \u53D1\u8D77\u8FDB\u653B\uFF0C\u884C\u519B\u7EA6 ${Math.ceil(100 / 4)} \u5929\u3002` : `\u5411 ${dest.name} \u884C\u519B\u3002`);
+      const d0 = S.divs[ids[0]];
+      const st = d0 ? S.tpl[`${S.playerTag}:${d0.tpl}`] : null;
+      const days = st ? Math.max(1, Math.ceil(100 / (st.spd * 10))) : 4;
+      toast(hostile ? `\u5411 ${dest.name} \u53D1\u8D77\u8FDB\u653B\uFF0C\u884C\u519B\u7EA6 ${days} \u5929\u3002` : `\u5411 ${dest.name} \u884C\u519B\uFF0C\u7EA6 ${days} \u5929\u3002`);
       ARMY = [];
       SELPROV = to;
       paint();
